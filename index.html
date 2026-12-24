@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عماد الدين عطابي | منصة واجب الذكاء الاصطناعي (5 نقاط)</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ef;
+      --primary: #1d4ed8;
+      --primary-2: #0ea5e9;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273549;
+      --primary: #60a5fa;
+      --primary-2: #38bdf8;
+      --accent: #2dd4bf;
+      --warn-bg: #271f0a;
+      --warn-border: #d97706;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a, .btn {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border: none;
+    }
+
+    .hero { padding: 30px 0 18px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .hero-card { grid-template-columns: 1fr; }
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      background: var(--surface-2);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.25;
+    }
+
+    .muted { color: var(--muted); }
+
+    .countdown {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .time-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    section { padding: 16px 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .module {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .module h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .checklist { display: grid; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .check-item input { width: auto; }
+
+    .note {
+      background: var(--warn-bg);
+      border-right: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin: 26px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .hero-card { box-shadow: none; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">ع</div>
+        <div>عماد الدين عطابي — منصة الذكاء الاصطناعي</div>
+      </div>
+      <div class="nav-links no-print">
+        <a href="#modules">المحاور</a>
+        <a href="#comparison">المقارنة</a>
+        <a href="#qa">المناقشة</a>
+        <a href="#email-box">الإرسال</a>
+        <button class="btn" id="themeBtn" type="button">الوضع الليلي</button>
+        <button class="btn btn-primary" onclick="window.print()" type="button">طباعة / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="pill">واجب مقياس الذكاء الاصطناعي • تقييم 5 نقاط (كنترول)</div>
+          <h1>منصة عماد الدين عطابي لواجب الذكاء الاصطناعي</h1>
+          <p class="muted">
+            نسخة عامة جاهزة للنشر لعرض تطبيقات الذكاء الاصطناعي في علوم التسيير والمالية العمومية،
+            مع جدول مقارنة، أسئلة متوقعة للجلسة الحضورية، وأداة إرسال عبر البريد الإلكتروني.
+          </p>
+          <div class="note">
+            <strong>جاهز للنشر:</strong> ارفع هذا الملف باسم <code>index.html</code> على GitHub Pages أو Netlify أو Vercel، ثم اختبر الرابط في نافذة تصفح خفية قبل إرساله.
+          </div>
+        </div>
+
+        <div class="countdown">
+          <div class="muted" style="font-weight:700;">العد التنازلي للأجل النهائي (25 ديسمبر)</div>
+          <div class="grid-4">
+            <div class="time-box"><strong id="cd-days">--</strong><span>يوم</span></div>
+            <div class="time-box"><strong id="cd-hours">--</strong><span>ساعة</span></div>
+            <div class="time-box"><strong id="cd-mins">--</strong><span>دقيقة</span></div>
+            <div class="time-box"><strong id="cd-secs">--</strong><span>ثانية</span></div>
+          </div>
+          <small class="muted" id="cd-status">جاري الحساب...</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 style="margin:0;">المحاور والتطبيقات</h2>
+            <p class="muted" style="margin:4px 0 0;">صفّ حسب المجال أو ابحث بكلمة مفتاحية.</p>
+          </div>
+          <div class="controls no-print">
+            <input id="searchInput" type="search" placeholder="ابحث في المحاور..." style="width:210px;" />
+            <div id="filters" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="chip active" data-cat="all" type="button">الكل</button>
+              <button class="chip" data-cat="core" type="button">أساسيات AI</button>
+              <button class="chip" data-cat="mgmt" type="button">التسيير</button>
+              <button class="chip" data-cat="finance" type="button">المالية العمومية</button>
+            </div>
+          </div>
+        </div>
+        <div class="modules-grid" id="modulesGrid"></div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="card">
+        <h2 style="margin:0 0 12px;">مقارنة مختصرة لأدوار الذكاء الاصطناعي</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المجال</th>
+                <th>الأداة / النهج النموذجي</th>
+                <th>القيمة المضافة</th>
+                <th>القيد / المخاطرة الرئيسية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>اتخاذ القرار الإداري</td>
+                <td>نماذج التنبؤ ودعم القرار</td>
+                <td>تسريع قراءة المؤشرات والسيناريوهات</td>
+                <td>ضعف جودة البيانات التاريخية</td>
+              </tr>
+              <tr>
+                <td>الرقابة على المال العام</td>
+                <td>كشف الشذوذ (Anomaly Detection)</td>
+                <td>رصد الصفقات أو القيود غير الاعتيادية</td>
+                <td>إيجابيات كاذبة تتطلب تدقيقاً بشرياً</td>
+              </tr>
+              <tr>
+                <td>مراقبة الأداء</td>
+                <td>لوحات مؤشرات ذكية</td>
+                <td>اكتشاف الانحرافات مبكراً</td>
+                <td>إهمال العوامل النوعية والقانونية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="qa">
+      <div class="card">
+        <h2 style="margin:0 0 12px;">أسئلة متوقعة للمناقشة أو الحضور</h2>
+        <details>
+          <summary>لماذا لا يُعتمد على الذكاء الاصطناعي وحده في قرارات المال العام؟</summary>
+          <p class="muted">لأن القرار العمومي يخضع لنصوص قانونية ومصلحة عامة ومساءلة مؤسسية؛ دور الذكاء الاصطناعي مساعد تحليلي وليس بديلاً عن الرقابة البشرية.</p>
+        </details>
+        <details>
+          <summary>ما أبرز أشكال سوء التسيير التي يمكن رصدها مبكراً؟</summary>
+          <p class="muted">تكرار الفواتير، انحرافات الإنفاق عن الميزانية، وتأخر تنفيذ البرامج مقارنة بالمؤشرات المعتمدة.</p>
+        </details>
+        <details>
+          <summary>كيف تحمي المنصة خصوصية البيانات عند نشرها عاماً؟</summary>
+          <p class="muted">بعدم تضمين أي معطيات شخصية حساسة أو وثائق داخلية غير مصرح بنشرها، والاكتفاء بمحتوى أكاديمي وتوضيحي.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="custom">
+      <div class="card">
+        <h2 style="margin:0 0 12px;">تخصيص بيانات التسليم (محفوظة محلياً)</h2>
+        <div class="form-grid">
+          <div>
+            <label for="studentName">اسم الطالب</label>
+            <input id="studentName" type="text" value="عماد الدين عطابي" />
+          </div>
+          <div>
+            <label for="groupInfo">الفوج / التخصص</label>
+            <input id="groupInfo" type="text" value="[قابل للتخصيص] السنة 2 علوم التسيير" />
+          </div>
+          <div>
+            <label for="profEmail">بريد الأستاذ</label>
+            <input id="profEmail" type="email" value="[قابل للتخصيص] professor@univ.dz" />
+          </div>
+          <div>
+            <label for="platformUrl">رابط المنصة المنشورة</label>
+            <input id="platformUrl" type="url" value="[قابل للتخصيص] https://username.github.io/imad-ai-platform/" />
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-primary" id="saveBtn" type="button">حفظ البيانات</button>
+          <button class="btn" id="resetBtn" type="button">استعادة الافتراضي</button>
+          <span id="saveMsg" class="muted" style="align-self:center;"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="email-box">
+      <div class="card">
+        <h2 style="margin:0 0 8px;">رسالة التسليم عبر البريد الإلكتروني</h2>
+        <textarea id="emailTemplate" rows="8"></textarea>
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-primary" id="copyEmailBtn" type="button">نسخ الرسالة</button>
+          <span id="copyMsg" class="muted" style="align-self:center;"></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 style="margin:0 0 12px;">قائمة التحقق قبل الإرسال</h2>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> مراجعة اسم الطالب (عماد الدين عطابي) والعنوان.</label>
+          <label class="check-item"><input type="checkbox" /> اختبار الرابط العام في نافذة تصفح خفية.</label>
+          <label class="check-item"><input type="checkbox" /> مراجعة الأسئلة المتوقعة للمناقشة أو الحضور.</label>
+          <label class="check-item"><input type="checkbox" /> إرسال الرابط للأستاذ قبل 25 ديسمبر.</label>
+        </div>
+        <h3 style="margin:16px 0 6px;">مراجع مختصرة (قابلة للإضافة)</h3>
+        <ul class="muted" style="margin:0; padding-right:18px;">
+          <li>أدبيات الحوكمة الرقمية والرقابة الإدارية في القطاع العام.</li>
+          <li>أطر أخلاقيات الذكاء الاصطناعي وإدارة المخاطر المؤسسية.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    منصة الطالب <strong>عماد الدين عطابي</strong> — مقياس الذكاء الاصطناعي (تقييم الكنترول: 5 نقاط)
+  </footer>
+
+  <script>
+    const MODULES = [
+      { cat: "core", title: "مفاهيم الذكاء الاصطناعي وتعلم الآلة", desc: "شرح مبسط للنماذج، البيانات، وحدود الاستخدام في المؤسسات." },
+      { cat: "mgmt", title: "اتخاذ القرار الإداري ومراقبة الأداء", desc: "دعم تحليل المشكلات ورصد الانحرافات التنظيمية." },
+      { cat: "finance", title: "الرقابة على المال العام", desc: "تطبيقات رصد الشذوذ المالي وتعزيز الشفافية تحت إشراف بشري." },
+      { cat: "core", title: "الأخلاقيات والامتثال والحوكمة", desc: "معالجة التحيز، حماية المعطيات، وتوثيق المسؤولية." }
+    ];
+
+    const STORAGE_KEY = "imad_ai_index_v1";
+    const defaults = {
+      studentName: "عماد الدين عطابي",
+      groupInfo: "[قابل للتخصيص] السنة 2 علوم التسيير",
+      profEmail: "[قابل للتخصيص] professor@univ.dz",
+      platformUrl: "[قابل للتخصيص] https://username.github.io/imad-ai-platform/"
+    };
+
+    let activeCat = "all";
+    const grid = document.getElementById("modulesGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderModules() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const items = MODULES.filter(m => {
+        const matchCat = activeCat === "all" || m.cat === activeCat;
+        const matchQ = !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = items.length
+        ? items.map(m => `<article class="module"><h3>${m.title}</h3><p class="muted" style="margin:0;">${m.desc}</p></article>`).join("")
+        : `<p class="muted">لا توجد نتائج مطابقة.</p>`;
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderModules();
+    });
+    searchInput.addEventListener("input", renderModules);
+
+    const fields = ["studentName", "groupInfo", "profEmail", "platformUrl"];
+    const emailTemplate = document.getElementById("emailTemplate");
+
+    function loadData() {
+      let data = { ...defaults };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved) data = { ...data, ...saved };
+      } catch (_) {}
+      fields.forEach(k => { document.getElementById(k).value = data[k]; });
+      updateEmail();
+    }
+
+    function updateEmail() {
+      const name = document.getElementById("studentName").value.trim() || defaults.studentName;
+      const group = document.getElementById("groupInfo").value.trim();
+      const to = document.getElementById("profEmail").value.trim();
+      const url = document.getElementById("platformUrl").value.trim();
+
+      emailTemplate.value =
+`إلى: ${to}
+الموضوع: تسليم واجب مقياس الذكاء الاصطناعي (5 نقاط) - ${name}
+
+السلام عليكم ورحمة الله وبركاته أستاذ،
+أرفق لسيادتكم رابط منصة واجب مقياس الذكاء الاصطناعي الخاصة بالطالب ${name} (${group}):
+${url}
+
+أنا مستعد للإجابة عن أي استفسار أو الحضور للمناقشة حسب ما ترونه مناسباً.
+تقبلوا فائق الاحترام والتقدير.`;
+    }
+
+    fields.forEach(id => document.getElementById(id).addEventListener("input", updateEmail));
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const payload = {};
+      fields.forEach(k => { payload[k] = document.getElementById(k).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      document.getElementById("saveMsg").textContent = "تم الحفظ محلياً.";
+      updateEmail();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      loadData();
+      document.getElementById("saveMsg").textContent = "تمت الاستعادة.";
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailTemplate.value);
+        document.getElementById("copyMsg").textContent = "تم نسخ الرسالة.";
+      } catch (_) {
+        emailTemplate.select();
+        document.execCommand("copy");
+        document.getElementById("copyMsg").textContent = "تم التحديد/النسخ.";
+      }
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "الوضع النهاري" : "الوضع الليلي";
+    });
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 25, 23, 59, 59);
+      if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 23, 59, 59);
+      const diff = target - now;
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+      document.getElementById("cd-status").textContent =
+        `الأجل النهائي: ${target.toLocaleDateString("ar-DZ", { day: "numeric", month: "long", year: "numeric" })}`;
+    }
+
+    renderModules();
+    loadData();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
